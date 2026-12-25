@@ -161,17 +161,20 @@ a:hover { color: var(--rose-dark); }
 
 /* ---------- Hero ---------- */
 .hero {
-  background: linear-gradient(135deg, #2b0a18 0%, #57122e 55%, var(--rose-dark) 100%);
+  background: #140a0e;
   color: var(--cream);
 }
 
+.hero-img {
+  display: block;
+  width: 100%;
+  height: clamp(16rem, 42vh, 26rem);
+  object-fit: cover;
+  object-position: center 32%;
+}
+
 .hero-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1.5rem;
-  padding-block: 2.5rem;
+  padding-block: 2rem 3rem;
 }
 
 .hero h1 {
@@ -180,27 +183,45 @@ a:hover { color: var(--rose-dark); }
   margin: 0;
 }
 
+.hero-rose { color: #ff6fa5; }
+
 .hero .lead {
-  font-size: clamp(1.25rem, 4vw, 1.7rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  margin: 0.4rem 0 1.4rem;
+  color: #fff;
+  font-size: clamp(1.35rem, 4.5vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0.6rem 0 1rem;
 }
 
-.hero-img {
-  width: min(22rem, 85vw);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+.hero-sub {
+  font-size: clamp(1.05rem, 3.5vw, 1.3rem);
+  line-height: 1.55;
+  max-width: 42rem;
+  margin: 0 0 1.8rem;
 }
 
-@media (min-width: 56rem) {
-  .hero-inner {
-    flex-direction: row;
-    text-align: left;
-    justify-content: space-between;
-    padding-block: 3.5rem;
-  }
-  .hero-img { width: 24rem; }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-hero {
+  border-radius: 999px;
+  padding: 0.95rem 1.9rem;
+}
+
+.btn-hero-outline {
+  background: transparent;
+  color: var(--cream);
+  border-color: rgba(255, 235, 205, 0.55);
+  border-radius: 999px;
+  padding: 0.95rem 1.9rem;
+}
+
+.btn-hero-outline:hover {
+  background: rgba(255, 235, 205, 0.12);
+  color: var(--cream);
 }
 
 /* ---------- Buttons ---------- */
