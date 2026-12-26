@@ -21,8 +21,20 @@ function isValidNews(data) {
  * every load (a cheap conditional request), so a newly committed
  * news item shows up on the next page load without any redeploy.
  */
+function splitByStatus(data) {
+  const all = Array.isArray(data.articles) ? data.articles : [];
+  const legacyArchived = Array.isArray(data.archived) ? data.archived : [];
+  return {
+    articles: all.filter((item) => item.status !== 'archived'),
+    archived: [
+      ...all.filter((item) => item.status === 'archived'),
+      ...legacyArchived,
+    ],
+  };
+}
+
 export function useNews() {
-  const [news, setNews] = useState(fallback);
+  const [news, setNews] = useState(() => splitByStatus(fallback));
 
   useEffect(() => {
     let cancelled = false;
@@ -33,10 +45,7 @@ export function useNews() {
       })
       .then((data) => {
         if (!cancelled && isValidNews(data)) {
-          setNews({
-            articles: data.articles,
-            archived: Array.isArray(data.archived) ? data.archived : [],
-          });
+          setNews(splitByStatus(data));
         }
       })
       .catch(() => {

@@ -1,0 +1,40 @@
+backend:
+  name: github
+  repo: alimgee/mollyrose-news
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+site_url: https://mollyrose.netlify.app
+display_url: https://mollyrose.netlify.app/news/
+
+media_folder: media
+public_folder: /media
+
+collections:
+  - name: news
+    label: News
+    files:
+      - name: articles
+        label: News Articles
+        file: news.json
+        fields:
+          - name: articles
+            label: Articles
+            label_singular: Article
+            widget: list
+            summary: "{{fields.date}} - {{fields.name}} [{{fields.status}}]"
+            fields:
+              - { name: name, label: Headline, widget: string }
+              - { name: content, label: Excerpt, widget: text }
+              - { name: link, label: Link to article, widget: string }
+              - { name: date, label: Date (e.g. 7th Dec 2026), widget: string }
+              - { name: provider, label: Source / provider, widget: string }
+              - name: status
+                label: Section
+                widget: select
+                default: current
+                options:
+                  - { label: Current news, value: current }
+                  - { label: Archived, value: archived }
+                hint: "To archive an older article, change this to Archived and publish. It moves under 'View Archived Articles' on the News page."
