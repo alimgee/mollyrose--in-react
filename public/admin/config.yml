@@ -39,3 +39,30 @@ collections:
                   - { label: Current news, value: current }
                   - { label: Archived, value: archived }
                 hint: "To archive an older article, change this to Archived and publish. It moves under 'View Archived Articles' on the News page."
+
+  - name: stories
+    label: Stories
+    files:
+      - name: approved-stories
+        label: Approved Stories
+        file: stories.json
+        fields:
+          - name: stories
+            label: Stories
+            label_singular: Story
+            widget: list
+            add_to_top: true
+            summary: "{{fields.headline}} - {{fields.name}} [{{fields.status}}]"
+            fields:
+              - { name: headline, label: Headline, widget: string }
+              - { name: name, label: Name shown, widget: string }
+              - { name: date, label: Date (e.g. 26th Dec 2026), widget: string }
+              - { name: story, label: Story, widget: text }
+              - name: status
+                label: Status
+                widget: select
+                default: approved
+                options:
+                  - { label: Approved (visible on site), value: approved }
+                  - { label: Hidden, value: hidden }
+                hint: "Only Approved stories appear on the Stories page. Paste in a submission from Netlify Forms, set Approved, and publish - no redeploy needed."

@@ -7,6 +7,7 @@ const links = [
   { to: '/childhoodcancer/', label: 'Cancer', title: 'Find out more information about Childhood Cancer' },
   { to: '/helpout/', label: 'Helping Out', title: 'Ways you can help out' },
   { to: '/news/', label: 'News', title: 'Find out current news or events relating to childhood cancer' },
+  { to: '/stories/', label: 'Stories', title: 'Family stories, shared with permission' },
   { to: '/about/', label: 'About', title: 'Some more information about us' },
 ];
 

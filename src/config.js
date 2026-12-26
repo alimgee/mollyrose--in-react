@@ -12,3 +12,11 @@
  */
 export const NEWS_JSON_URL =
   'https://raw.githubusercontent.com/alimgee/mollyrose-news/main/news.json';
+
+/**
+ * Approved family stories, fetched at runtime from the same repo as
+ * the news. Approving a story is an edit to stories.json (via Decap
+ * at /admin or on GitHub) — no redeploy, no Netlify credits.
+ */
+export const STORIES_JSON_URL =
+  'https://raw.githubusercontent.com/alimgee/mollyrose-news/main/stories.json';

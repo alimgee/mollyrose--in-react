@@ -9,6 +9,7 @@ import News from './components/news/News.jsx';
 import Cancer from './components/cancer/Cancer.jsx';
 import Help from './components/help/Help.jsx';
 import About from './components/about/About.jsx';
+import Stories from './components/stories/Stories.jsx';
 import Notfound from './components/Notfound.jsx';
 
 function ScrollToTop() {
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/news/" element={<News />} />
         <Route path="/childhoodcancer/" element={<Cancer />} />
         <Route path="/helpout/" element={<Help />} />
+        <Route path="/stories/" element={<Stories />} />
         <Route path="/about/" element={<About />} />
         <Route path="*" element={<Notfound />} />
       </Routes>

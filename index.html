@@ -27,5 +27,13 @@
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+      <form name="story-submission" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="headline" />
+      <textarea name="story"></textarea>
+      <input type="checkbox" name="consent" value="yes" />
+      <input type="text" name="bot-field" />
+    </form>
   </body>
 </html>
