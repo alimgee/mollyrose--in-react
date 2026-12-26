@@ -10,7 +10,7 @@ export default function News() {
         description="News and events regarding Childhood Cancer"
       />
       <Intro />
-      <section className="container narrow">
+      <section className="container">
         <h2 className="page-title">News &amp; Events</h2>
         <Items />
       </section>

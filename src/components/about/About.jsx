@@ -9,7 +9,7 @@ export default function About() {
         description="Information about who we are and who Molly Rose was and reason for a childhood cancer site like mollyrose.ie"
       />
       <Intro />
-      <section className="container narrow">
+      <section className="container">
         <h2 className="page-title">About Us</h2>
         <p>
           <span className="first-character">I</span>n 2015 we first walked the halls of St
