@@ -40,8 +40,10 @@ export default function CardSection() {
           </Link>
         </article>
 
-        <article className="card">
-          <h2>News &amp; Events</h2>
+      </div>
+
+      <article className="card home-news">
+        <h2>News &amp; Events</h2>
           <img alt="Colourful chalk pieces" src={events} className="card-img" />
           <FirstArticle />
           <Link
@@ -50,9 +52,8 @@ export default function CardSection() {
             to="/news/"
           >
             Browse News
-          </Link>
-        </article>
-      </div>
+        </Link>
+      </article>
     </section>
   );
 }

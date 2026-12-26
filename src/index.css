@@ -293,7 +293,7 @@ blockquote {
 }
 
 @media (min-width: 56rem) {
-  .card-grid { grid-template-columns: repeat(3, 1fr); }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 .card-grid .card {
@@ -314,6 +314,13 @@ blockquote {
 }
 
 .card-text { color: var(--ink); }
+
+.home-news { margin-bottom: 2.5rem; }
+
+.home-news .card-img {
+  max-height: 14rem;
+  object-fit: cover;
+}
 
 .news-header {
   font-family: 'Lato', system-ui, sans-serif;
