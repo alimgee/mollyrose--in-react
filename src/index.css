@@ -169,8 +169,9 @@ a:hover { color: var(--rose-dark); }
   display: block;
   width: 100%;
   height: clamp(16rem, 42vh, 26rem);
-  object-fit: cover;
-  object-position: center 32%;
+  object-fit: contain;
+  object-position: center;
+  background: #000;
 }
 
 .hero-inner {
