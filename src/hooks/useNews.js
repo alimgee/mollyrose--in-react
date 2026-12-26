@@ -21,15 +21,34 @@ function isValidNews(data) {
  * every load (a cheap conditional request), so a newly committed
  * news item shows up on the next page load without any redeploy.
  */
+function parseArticleDate(value) {
+  if (typeof value !== 'string') return null;
+  const cleaned = value.replace(/(\d+)(st|nd|rd|th)/gi, '$1');
+  const time = Date.parse(cleaned);
+  return Number.isNaN(time) ? null : time;
+}
+
+function newestFirst(items) {
+  return items
+    .map((item, index) => ({ item, index, time: parseArticleDate(item.date) }))
+    .sort((a, b) => {
+      if (a.time === null && b.time === null) return a.index - b.index;
+      if (a.time === null) return 1;
+      if (b.time === null) return -1;
+      return b.time - a.time || a.index - b.index;
+    })
+    .map(({ item }) => item);
+}
+
 function splitByStatus(data) {
   const all = Array.isArray(data.articles) ? data.articles : [];
   const legacyArchived = Array.isArray(data.archived) ? data.archived : [];
   return {
-    articles: all.filter((item) => item.status !== 'archived'),
-    archived: [
+    articles: newestFirst(all.filter((item) => item.status !== 'archived')),
+    archived: newestFirst([
       ...all.filter((item) => item.status === 'archived'),
       ...legacyArchived,
-    ],
+    ]),
   };
 }
 
