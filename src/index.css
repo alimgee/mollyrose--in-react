@@ -165,13 +165,17 @@ a:hover { color: var(--rose-dark); }
   color: var(--cream);
 }
 
+.hero-photo {
+  background: #000;
+}
+
 .hero-img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: clamp(16rem, 42vh, 26rem);
   object-fit: contain;
-  object-position: center;
-  background: #000;
+  object-position: left center;
 }
 
 .hero-inner {
