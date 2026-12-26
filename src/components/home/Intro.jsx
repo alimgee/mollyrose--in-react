@@ -4,8 +4,10 @@ import mollyIntro from '../../assets/img/molly-intro.jpg';
 export default function Intro() {
   return (
     <section className="hero">
-      <div className="container hero-photo">
+      <div className="hero-photo">
+        <div className="container">
         <img className="hero-img" src={mollyIntro} alt="Molly Rose" />
+        </div>
       </div>
       <div className="container hero-inner">
         <div className="hero-text">
