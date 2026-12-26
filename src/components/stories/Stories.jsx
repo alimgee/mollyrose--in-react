@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { STORIES_JSON_URL } from '../../config.js';
+import { Link } from 'react-router-dom';
 
 function useStories() {
   const [stories, setStories] = useState([]);
@@ -138,6 +139,10 @@ export default function Stories() {
             <button type="submit" className="btn">
               Send my story
             </button>
+            <p>
+              How your information is handled is explained in our{' '}
+              <Link to="/privacy/">Privacy Notice</Link>.
+            </p>
           </form>
         )}
 
