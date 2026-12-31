@@ -8,8 +8,8 @@ export default function Home() {
   return (
     <main>
       <PageMeta
-        title="Home - mollyrose.ie"
-        description="Driving awareness of Childhood Cancer and Telling Molly Roses story"
+        title="Molly Rose | Childhood Cancer Awareness in Ireland"
+        description="Driving awareness of childhood cancer in Ireland and telling Molly Rose's story."
       />
       <Intro />
       <Quote />

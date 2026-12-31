@@ -6,8 +6,8 @@ export default function Story() {
   return (
     <main>
       <PageMeta
-        title="Mollys Story - mollyrose.ie"
-        description="Molly Roses story of her battle with Childhood Cancer"
+        title="Molly's Story | Molly Rose"
+        description="Molly Rose's story of her battle with childhood cancer."
       />
       <Intro />
       <div className="container">
