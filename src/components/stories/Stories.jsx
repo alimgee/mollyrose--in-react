@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { STORIES_JSON_URL } from '../../config.js';
 import { Link } from 'react-router-dom';
+import PageMeta from '../PageMeta.jsx';
 
 function useStories() {
   const [stories, setStories] = useState([]);
@@ -53,6 +54,10 @@ export default function Stories() {
 
   return (
     <main>
+      <PageMeta
+        title="Stories | Families Touched by Childhood Cancer | Molly Rose"
+        description="Stories from families in Ireland touched by childhood cancer."
+      />
       <section className="container">
         <h1>Stories</h1>
         <p className="lead">

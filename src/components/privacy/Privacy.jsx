@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom';
+import PageMeta from '../PageMeta.jsx';
 
 export default function Privacy() {
   return (
     <main>
+      <PageMeta
+        title="Privacy Notice | Molly Rose"
+        description="Privacy notice for mollyrose.ie, a childhood cancer awareness website in Ireland."
+      />
       <section className="container">
         <h1>Privacy Notice</h1>
         <p>

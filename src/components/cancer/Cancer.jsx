@@ -7,8 +7,8 @@ export default function Cancer() {
   return (
     <main>
       <PageMeta
-        title="Childhood Cancer -mollyrose.ie"
-        description="Childhood Cancer signs and symptoms and Neuroblastoma"
+        title="Childhood Cancer Signs and Symptoms | Molly Rose"
+        description="Childhood cancer signs and symptoms, including neuroblastoma."
       />
       <Intro />
       <Signs />

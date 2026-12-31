@@ -6,8 +6,8 @@ export default function Help() {
   return (
     <main>
       <PageMeta
-        title="Helping Out - mollyrose.ie"
-        description="Helping familys affected by Childhood Cancer. Blood donation and funding"
+        title="Helping Out | Childhood Cancer Support in Ireland | Molly Rose"
+        description="Helping families affected by childhood cancer in Ireland: blood donation, funding and support organisations."
       />
       <Intro />
       <section className="container">

@@ -5,8 +5,8 @@ export default function About() {
   return (
     <main>
       <PageMeta
-        title="About Us - mollyrose.ie"
-        description="Information about who we are and who Molly Rose was and reason for a childhood cancer site like mollyrose.ie"
+        title="About | Molly Rose Childhood Cancer Awareness"
+        description="Who Molly Rose was, and why this childhood cancer awareness site in Ireland exists."
       />
       <Intro />
       <section className="container">

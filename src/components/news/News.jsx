@@ -6,8 +6,8 @@ export default function News() {
   return (
     <main>
       <PageMeta
-        title="News and Events - mollyrose.ie"
-        description="News and events regarding Childhood Cancer"
+        title="Childhood Cancer News and Events in Ireland | Molly Rose"
+        description="News and events about childhood cancer in Ireland."
       />
       <Intro />
       <section className="container">
