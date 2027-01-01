@@ -26,4 +26,4 @@ export const STORIES_JSON_URL =
  * Paste the ID from the GA4 property here to switch analytics on;
  * while this is empty, no analytics script is loaded at all.
  */
-export const GA4_MEASUREMENT_ID = '';
+export const GA4_MEASUREMENT_ID = 'G-2G3GJVRRX3';
