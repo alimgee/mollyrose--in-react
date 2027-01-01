@@ -7,7 +7,7 @@
  * news and stories still load at runtime, the story form still
  * posts to Netlify Forms, and /admin is untouched.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -41,6 +41,36 @@ function setMeta(html, pattern, value) {
   return html.replace(pattern, (match, prefix) => `${prefix}${escapeAttr(value)}"`);
 }
 
+// The render below runs through Vite's dev server (ssrLoadModule), so
+// imported images come out with dev-server paths such as
+// /src/assets/img/molly-intro.jpg. Those files do not exist in the
+// deployed site: `vite build` emitted them hashed under dist/assets/.
+// Rewrite every dev asset path in the prerendered HTML to the hashed
+// file the client build produced, and fail the build rather than ship
+// a page pointing at /src/... again.
+const builtAssets = await readdir(path.join(dist, 'assets'));
+
+function rewriteDevAssetPaths(html, route) {
+  const rewritten = html.replace(
+    /\/src\/assets\/(?:[^"'\s)]*\/)?([^/"'\s)]+)(\.[a-zA-Z0-9]+)/g,
+    (match, base, ext) => {
+      const built = builtAssets.find(
+        (file) => file === `${base}${ext}` || file.startsWith(`${base}-`) && file.endsWith(ext),
+      );
+      if (!built) {
+        throw new Error(
+          `Prerender: no built asset in dist/assets for ${match} (route ${route})`,
+        );
+      }
+      return `/assets/${built}`;
+    },
+  );
+  if (rewritten.includes('/src/')) {
+    throw new Error(`Prerender: unresolved /src/ path left in ${route}`);
+  }
+  return rewritten;
+}
+
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<div id="root"></div>')) {
   throw new Error('Prerender: <div id="root"></div> not found in dist/index.html');
@@ -60,7 +90,8 @@ try {
   const { render } = await vite.ssrLoadModule('/src/entry-server.jsx');
 
   for (const route of ROUTES) {
-    const { html: appHtml, title, description } = render(route);
+    const { html: rawAppHtml, title, description } = render(route);
+    const appHtml = rewriteDevAssetPaths(rawAppHtml, route);
     if (!title || !description) {
       throw new Error(`Prerender: no PageMeta title/description for ${route}`);
     }
