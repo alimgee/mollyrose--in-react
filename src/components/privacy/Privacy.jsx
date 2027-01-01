@@ -25,9 +25,17 @@ export default function Privacy() {
         <p>
           The only personal information this site collects is what you choose
           to send through the <Link to="/stories/">Stories form</Link>: your
-          name, your email address, a headline, and your story. The site does
-          not use analytics or advertising trackers, and it does not set
-          tracking cookies.
+          name, your email address, a headline, and your story.
+        </p>
+
+        <h2>Visitor numbers</h2>
+        <p>
+          This site uses Google Analytics 4 to count visits and see which
+          pages people read, so we know whether the site is reaching
+          families. It is set up in its privacy-preserving mode: no
+          advertising features are used, and no analytics cookies are
+          stored unless you allow them. The information is aggregate
+          statistics — it does not tell us who you are.
         </p>
 
         <h2>Why we collect it</h2>
@@ -43,7 +51,8 @@ export default function Privacy() {
         <p>
           Form submissions are handled by Netlify, which hosts this website.
           Approved stories are stored in a file on GitHub, which is how they
-          reach the Stories page. These companies process the information on
+          reach the Stories page. Visitor statistics are handled by Google
+          (Google Analytics 4). These companies process the information on
           our behalf under their own data protection terms. Nobody else
           receives your information.
         </p>
@@ -79,7 +88,7 @@ export default function Privacy() {
         </p>
 
         <p>
-          <em>Last updated: 26 December 2026.</em>
+          <em>Last updated: 1 January 2027.</em>
         </p>
       </section>
     </main>

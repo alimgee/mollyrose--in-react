@@ -57,7 +57,7 @@ export function useNews() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(NEWS_JSON_URL, { cache: 'no-cache' })
+    fetch(`${NEWS_JSON_URL}?t=${Date.now()}`, { cache: 'no-cache' })
       .then((response) => {
         if (!response.ok) throw new Error(`News fetch failed: ${response.status}`);
         return response.json();
