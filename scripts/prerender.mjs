@@ -1,0 +1,105 @@
+/**
+ * Prerenders every route to static HTML after `vite build`, so the
+ * first HTML a visitor, search engine or social-media scraper sees
+ * already contains the page content and that page's own title,
+ * description, canonical and share tags. The browser then hydrates
+ * the same markup (see src/main.jsx), so behaviour is unchanged:
+ * news and stories still load at runtime, the story form still
+ * posts to Netlify Forms, and /admin is untouched.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+const SITE = 'https://www.mollyrose.ie';
+
+const ROUTES = [
+  '/',
+  '/story/',
+  '/childhoodcancer/',
+  '/helpout/',
+  '/news/',
+  '/stories/',
+  '/about/',
+  '/privacy/',
+];
+
+function escapeAttr(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;');
+}
+
+function setMeta(html, pattern, value) {
+  if (!pattern.test(html)) {
+    throw new Error(`Prerender: pattern not found in index.html: ${pattern}`);
+  }
+  return html.replace(pattern, (match, prefix) => `${prefix}${escapeAttr(value)}"`);
+}
+
+const template = await readFile(path.join(dist, 'index.html'), 'utf8');
+if (!template.includes('<div id="root"></div>')) {
+  throw new Error('Prerender: <div id="root"></div> not found in dist/index.html');
+}
+if (!template.includes('name="story-submission"')) {
+  throw new Error('Prerender: Netlify story-submission detection form missing');
+}
+
+const vite = await createServer({
+  root,
+  logLevel: 'warn',
+  appType: 'custom',
+  server: { middlewareMode: true },
+});
+
+try {
+  const { render } = await vite.ssrLoadModule('/src/entry-server.jsx');
+
+  for (const route of ROUTES) {
+    const { html: appHtml, title, description } = render(route);
+    if (!title || !description) {
+      throw new Error(`Prerender: no PageMeta title/description for ${route}`);
+    }
+    const canonical = `${SITE}${route}`;
+
+    let page = template.replace(
+      '<div id="root"></div>',
+      `<div id="root">${appHtml}</div>`,
+    );
+    page = page.replace(
+      /<title>[^<]*<\/title>/,
+      `<title>${escapeAttr(title)}</title>`,
+    );
+    page = setMeta(page, /(<meta name="description" content=")[^"]*"/, description);
+    page = setMeta(page, /(<link rel="canonical" href=")[^"]*"/, canonical);
+    page = setMeta(page, /(<meta property="og:url" content=")[^"]*"/, canonical);
+    page = setMeta(page, /(<meta property="og:title" content=")[^"]*"/, title);
+    page = setMeta(page, /(<meta property="og:description" content=")[^"]*"/, description);
+    page = setMeta(page, /(<meta name="twitter:title" content=")[^"]*"/, title);
+    if (!page.includes('name="twitter:description"')) {
+      page = page.replace(
+        /(<meta name="twitter:title" content="[^"]*" \/>)/,
+        `$1\n    <meta name="twitter:description" content="${escapeAttr(description)}" />`,
+      );
+    } else {
+      page = setMeta(page, /(<meta name="twitter:description" content=")[^"]*"/, description);
+    }
+    if (!page.includes('name="story-submission"')) {
+      throw new Error(`Prerender: detection form lost for ${route}`);
+    }
+
+    const outFile =
+      route === '/'
+        ? path.join(dist, 'index.html')
+        : path.join(dist, route, 'index.html');
+    await mkdir(path.dirname(outFile), { recursive: true });
+    await writeFile(outFile, page);
+    console.log(`Prerendered ${route} -> ${path.relative(root, outFile)}`);
+  }
+} finally {
+  await vite.close();
+}

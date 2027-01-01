@@ -20,3 +20,10 @@ export const NEWS_JSON_URL =
  */
 export const STORIES_JSON_URL =
   'https://raw.githubusercontent.com/alimgee/mollyrose-news/main/stories.json';
+
+/**
+ * Google Analytics 4 measurement ID (looks like 'G-XXXXXXXXXX').
+ * Paste the ID from the GA4 property here to switch analytics on;
+ * while this is empty, no analytics script is loaded at all.
+ */
+export const GA4_MEASUREMENT_ID = '';

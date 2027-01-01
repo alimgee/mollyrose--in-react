@@ -12,11 +12,13 @@ import About from './components/about/About.jsx';
 import Stories from './components/stories/Stories.jsx';
 import Privacy from './components/privacy/Privacy.jsx';
 import Notfound from './components/Notfound.jsx';
+import { trackPageView } from './analytics.js';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    trackPageView(pathname);
   }, [pathname]);
   return null;
 }

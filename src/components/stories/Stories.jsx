@@ -7,7 +7,7 @@ function useStories() {
   const [stories, setStories] = useState([]);
   useEffect(() => {
     let cancelled = false;
-    fetch(STORIES_JSON_URL, { cache: 'no-cache' })
+    fetch(`${STORIES_JSON_URL}?t=${Date.now()}`, { cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw new Error(`Stories fetch failed: ${r.status}`);
         return r.json();

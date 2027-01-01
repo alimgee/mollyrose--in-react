@@ -5,8 +5,8 @@ backend:
   base_url: https://api.netlify.com
   auth_endpoint: auth
 
-site_url: https://mollyrose.netlify.app
-display_url: https://mollyrose.netlify.app/news/
+site_url: https://www.mollyrose.ie
+display_url: https://www.mollyrose.ie/news/
 
 media_folder: media
 public_folder: /media
